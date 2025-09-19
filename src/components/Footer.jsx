@@ -6,7 +6,7 @@ const Footer = () => {
     <Box component='footer' sx={{ borderTop: 3, borderColor: 'divider', mt: 6, py: 3 }}>
     <Container maxWidth='lg' sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
       <Typography variant='body2' color='text.secondary'>
-        © {new Date().getFullYear()} Sebastian Luna — JobFinder
+        © {new Date().getFullYear()} Sebastian Luna | JobFinder
       </Typography>
       <Box sx={{ display: 'flex', gap: 1 }}>
         <IconButton component='a' href={'https://github.com/SebastianLunar/'} target='_blank' rel='noopener noreferrer' color='inherit' aria-label='GitHub'>

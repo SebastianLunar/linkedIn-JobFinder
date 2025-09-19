@@ -207,7 +207,7 @@ function App () {
         <Box component='main' sx={{ flexGrow: 1 }}>
           <Container maxWidth='lg' sx={{ py: 4 }}>
             <Grid container spacing={12} alignItems='center'>
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={8}>
                 <Box
                   component='img'
                   src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600&auto=format&fit=crop'
@@ -216,7 +216,7 @@ function App () {
                 />
               </Grid>
 
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={4}>
                 <Box sx={{ textAlign: { xs: 'center', md: 'left' }, mb: 2 }}>
                   <Typography variant='h4'>Buscador de Empleos</Typography>
                   <Typography variant='body2' color='text.secondary'>
