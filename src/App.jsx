@@ -150,6 +150,7 @@ function App () {
 
   const handleSearch = async filters => {
     try {
+      console.log('Searching with filters:', filters);
       const res = await fetch('http://localhost:8000/api/jobs/', {
         method: 'POST',
         headers: {
@@ -158,13 +159,20 @@ function App () {
         body: JSON.stringify(filters)
       })
 
-      if (!res.ok) throw new Error(`Error ${res.status}`)
+      console.log('Response status:', res.status);
+
+      if (!res.ok) {
+        const errorText = await res.text();
+        console.error('Error response:', errorText);
+        throw new Error(`Error ${res.status}: ${errorText}`)
+      }
 
       const data = await res.json()
+      console.log('Received data:', data);
 
       if (data.no_results) {
         setJobs([])
-        setNoResultsMessage(data.message || 'No se encontraron resultados')
+        setNoResultsMessage(data.message || 'No results found')
         setErrorMessage('')
       } else {
         setJobs(data.results || data || [])
@@ -172,8 +180,8 @@ function App () {
         setErrorMessage('')
       }
     } catch (err) {
-      console.error('Error al hacer búsqueda:', err)
-      setErrorMessage('Hubo un problema al realizar la búsqueda')
+      console.error('Error searching:', err)
+      setErrorMessage('There was a problem performing the search. Make sure the backend is running on port 8000.')
       setJobs([])
       setNoResultsMessage('')
     }
@@ -188,7 +196,7 @@ function App () {
             <Typography variant='h6' sx={{ flexGrow: 1, fontWeight: 700 }}>
               JobFinder
             </Typography>
-            <IconButton color='inherit' onClick={() => setSavedOpen(true)} aria-label='Ver guardados' sx={{ mr: 1 }}>
+            <IconButton color='inherit' onClick={() => setSavedOpen(true)} aria-label='View saved jobs' sx={{ mr: 1 }}>
               <Badge color='primary' badgeContent={savedJobs.length} overlap='rectangular'>
                 {/* Bookmark list icon */}
                 <Box component='svg' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' sx={{ width: 22, height: 22, fill: 'currentColor' }}>
@@ -196,8 +204,8 @@ function App () {
                 </Box>
               </Badge>
             </IconButton>
-            <IconButton color='inherit' onClick={() => setMode(prev => (prev === 'light' ? 'dark' : 'light'))} aria-label='Cambiar tema'>
-              <span role='img' aria-label={mode === 'light' ? 'Cambiar a oscuro' : 'Cambiar a claro'}>
+            <IconButton color='inherit' onClick={() => setMode(prev => (prev === 'light' ? 'dark' : 'light'))} aria-label='Toggle theme'>
+              <span role='img' aria-label={mode === 'light' ? 'Switch to dark' : 'Switch to light'}>
                 {mode === 'light' ? '🌙' : '☀️'}
               </span>
             </IconButton>
@@ -218,9 +226,9 @@ function App () {
 
               <Grid item xs={12} md={4}>
                 <Box sx={{ textAlign: { xs: 'center', md: 'left' }, mb: 2 }}>
-                  <Typography variant='h4'>Buscador de Empleos</Typography>
+                  <Typography variant='h4'>Job Search</Typography>
                   <Typography variant='body2' color='text.secondary'>
-                    Aplica filtros personalizados y excluye palabras clave
+                    Apply custom filters and exclude keywords
                   </Typography>
                 </Box>
 
@@ -251,10 +259,10 @@ function App () {
         <Footer />
       </Box>
 
-      {/* Drawer de Guardados */}
+      {/* Drawer for Saved Jobs */}
       <Drawer anchor='right' open={savedOpen} onClose={() => setSavedOpen(false)} PaperProps={{ sx: { width: { xs: '100%', sm: 420 }, p: 2 } }}>
-        <Typography variant='h6' sx={{ fontWeight: 700, mb: 1 }}>Guardados</Typography>
-        <Typography variant='body2' color='text.secondary' sx={{ mb: 2 }}>Ofertas que marcaste con el bookmark</Typography>
+        <Typography variant='h6' sx={{ fontWeight: 700, mb: 1 }}>Saved Jobs</Typography>
+        <Typography variant='body2' color='text.secondary' sx={{ mb: 2 }}>Jobs you bookmarked</Typography>
         <Divider sx={{ mb: 2 }} />
         <SavedJobs items={savedJobs} onToggleSave={toggleSaveJob} isSaved={isJobSaved} />
       </Drawer>

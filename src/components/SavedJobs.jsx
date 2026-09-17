@@ -6,7 +6,7 @@ const SavedJobs = ({ items = [], onToggleSave, isSaved }) => {
   if (!items || items.length === 0) {
     return (
       <Alert severity='info'>
-        Aún no has guardado ofertas. Usa el icono de marcador en cada tarjeta para guardarlas.
+        You haven't saved any jobs yet. Use the bookmark icon on each card to save them.
       </Alert>
     )
   }
@@ -14,7 +14,7 @@ const SavedJobs = ({ items = [], onToggleSave, isSaved }) => {
   return (
     <>
       <Typography variant='h6' sx={{ mb: 2 }}>
-        Guardados ({items.length})
+        Saved Jobs ({items.length})
       </Typography>
       <Grid container spacing={2}>
         {items.map((job, idx) => (
