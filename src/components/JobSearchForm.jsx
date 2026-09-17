@@ -85,7 +85,7 @@ function JobSearchForm({ onSearch }) {
       sx={{ display: "grid", gap: 2, gridTemplateColumns: "1fr", mb: 2 }}
     >
       <TextField
-        label="Palabra clave"
+        label="Keyword"
         name="keyword"
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
@@ -93,18 +93,18 @@ function JobSearchForm({ onSearch }) {
       />
 
       <TextField
-        label="Ubicación"
+        label="Location"
         name="location"
         value={location}
         onChange={(e) => setLocation(e.target.value)}
         fullWidth
       />
 
-      {/* Exclusiones con chips */}
+      {/* Exclusions with chips */}
       <Box>
         <TextField
-          label="Excluir palabras (presiona Enter o , para añadir)"
-          placeholder="ej: senior, +5 años, angular"
+          label="Exclude words (press Enter or , to add)"
+          placeholder="e.g: senior, 5+ years, angular"
           value={excludeInput}
           onChange={(e) => setExcludeInput(e.target.value)}
           onKeyDown={handleKeyDownExclude}
@@ -123,7 +123,7 @@ function JobSearchForm({ onSearch }) {
               color="text.secondary"
               sx={{ mt: 0.5 }}
             >
-              No hay exclusiones agregadas
+              No exclusions added
             </Typography>
           ) : (
             exclusions.map((ex) => (
@@ -138,7 +138,7 @@ function JobSearchForm({ onSearch }) {
         </Stack>
       </Box>
 
-      {/* Modalidad */}
+      {/* Work Modality */}
       <FormGroup row>
         <FormControlLabel
           control={
@@ -148,7 +148,7 @@ function JobSearchForm({ onSearch }) {
               name="remoto"
             />
           }
-          label="Remoto"
+          label="Remote"
         />
         <FormControlLabel
           control={
@@ -158,7 +158,7 @@ function JobSearchForm({ onSearch }) {
               name="hibrido"
             />
           }
-          label="Híbrido"
+          label="Hybrid"
         />
         <FormControlLabel
           control={
@@ -168,29 +168,29 @@ function JobSearchForm({ onSearch }) {
               name="presencial"
             />
           }
-          label="Presencial"
+          label="On-site"
         />
       </FormGroup>
 
-      {/* Select de antigüedad */}
+      {/* Time filter */}
       <FormControl fullWidth>
-        <InputLabel>Antigüedad de la oferta</InputLabel>
+        <InputLabel>Job posting age</InputLabel>
         <Select
           value={timeFilter}
-          label="Antigüedad de la oferta"
+          label="Job posting age"
           onChange={(e) => setTimeFilter(e.target.value)}
         >
-          <MenuItem value="">Sin filtro</MenuItem>
-          <MenuItem value="1h">Última hora</MenuItem>
-          <MenuItem value="2h">Últimas 2 horas</MenuItem>
-          <MenuItem value="6h">Últimas 6 horas</MenuItem>
-          <MenuItem value="12h">Últimas 12 horas</MenuItem>
-          <MenuItem value="24h">Últimas 24 horas</MenuItem>
+          <MenuItem value="">No filter</MenuItem>
+          <MenuItem value="1h">Last hour</MenuItem>
+          <MenuItem value="2h">Last 2 hours</MenuItem>
+          <MenuItem value="6h">Last 6 hours</MenuItem>
+          <MenuItem value="12h">Last 12 hours</MenuItem>
+          <MenuItem value="24h">Last 24 hours</MenuItem>
         </Select>
       </FormControl>
 
       <Button type="submit" variant="contained">
-        Buscar
+        Search
       </Button>
     </Box>
   );

@@ -22,8 +22,8 @@ function JobCard({ job, onToggleSave, isSaved }) {
   return (
     <Card sx={{ position: "relative" }}>
       <Box sx={{ position: "absolute", top: 8, right: 8, zIndex: 1 }}>
-        <Tooltip title={saved ? "Quitar de guardados" : "Guardar oferta"}>
-          <IconButton size="small" color={saved ? "primary" : "default"} onClick={handleToggle} aria-label="guardar oferta">
+        <Tooltip title={saved ? "Remove from saved" : "Save job"}>
+          <IconButton size="small" color={saved ? "primary" : "default"} onClick={handleToggle} aria-label="save job">
             {/* Bookmark icon inline SVG */}
             <Box
               component="svg"

@@ -14,7 +14,7 @@ function JobList({ jobs, message, onToggleSave, isSaved }) {
   if (jobs.length === 0) {
     return (
       <Typography variant="body1" color="text.secondary">
-        Realiza una búsqueda para ver empleos disponibles.
+        Perform a search to see available jobs.
       </Typography>
     );
   }
